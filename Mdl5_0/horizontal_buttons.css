@@ -1,0 +1,45 @@
+/* データベースモジュールで、ラジオボタンを横並びボタンで表示 */
+
+/* Moodle 5.0から？　これがないと横幅がずれる */
+.assessbuttons fieldset legend {
+float:none !important;
+}
+
+.assessbuttons fieldset {
+    display: flex;
+    justify-content: space-between;
+    gap: 0;
+    border: none;
+margin-bottom:0.5em;
+}
+
+.assessbuttons fieldset label {
+    flex: 1;
+    text-align: center;
+    background-color: #f0f0f0;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.assessbuttons fieldset input[type="radio"] {
+    display: none;
+}
+
+/* 以下、カラー設定 */
+
+.assessbuttons fieldset input[type="radio"]:checked + label {
+    background-color: #c8e6c9;
+    font-weight: bold;
+}
+
+.assessbuttons fieldset input[value^="（N/A）"]:checked + label {
+    background-color: #E6DFA1;
+}
+
+.assessbuttons fieldset input[value^="（評価保留"]:checked + label {
+    background-color: #DCC9E5;
+}
+
